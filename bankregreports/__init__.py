@@ -344,13 +344,19 @@ DATASETS: dict[str, Dataset] = dict(
         _ds(
             "ranks",
             "banks/{rssd_id}/ranks/",
-            description="Pre-computed percentile ranks within peer cohort.",
+            description=(
+                "Pre-computed percentile ranks within peer cohort; each row's "
+                "higher_is_better gives the metric's direction."
+            ),
             tier="public",
         ),
         _ds(
             "peer_ranking",
             "banks/{rssd_id}/peer-ranking/",
-            description="Percentile rank on one specific metric within the bank's peer group.",
+            description=(
+                "Percentile rank on one specific metric within the bank's peer group, "
+                "with the metric's higher_is_better."
+            ),
             tier="public",
         ),
         _ds("peers", "banks/{rssd_id}/peers/", description="Peer set for one bank.", tier="public"),
@@ -1333,7 +1339,13 @@ class bankreg:
         return self.dataset(name, rssd_id=rssd_id, as_dataframe=as_dataframe)
 
     def ranks(self, rssd_id: int, *, as_dataframe: bool = True) -> Any:
-        """Pre-computed percentile ranks for one bank within its peer cohort."""
+        """Pre-computed percentile ranks for one bank within its peer cohort.
+
+        ``percentile`` is a value position (100 = highest value). Each row's
+        ``higher_is_better`` gives the metric's direction: ``False`` means lower is
+        stronger, so 100 is the weakest position; ``None`` means no better direction.
+        Older API responses may omit the column.
+        """
         return self.dataset("ranks", rssd_id=rssd_id, as_dataframe=as_dataframe)
 
     def peer_ranking(
@@ -1344,6 +1356,10 @@ class bankreg:
         as_dataframe: bool = True,
     ) -> Any:
         """Percentile rank of one bank on a specific ``metric`` within its peer group.
+
+        ``percentile`` is a value position (100 = highest value); ``higher_is_better``
+        gives the metric's direction (``False``: lower is stronger; ``None``: no
+        better direction).
 
         Args:
             metric: Metric code, e.g. ``"cet1_ratio"``, ``"roa"``, ``"npl_ratio"``.
