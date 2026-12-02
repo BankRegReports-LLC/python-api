@@ -1514,7 +1514,7 @@ brr = bankregreports.BankReg()   # reads BANKREG_API_TOKEN automatically</code><
                         <div class="method-entry">
                             <div class="method-signature">brr.ranks(rssd_id)</div>
                             <div class="method-desc">
-                                Returns national peer group percentile ranks for more than 20 financial metrics, letting you see where the bank stands relative to institutions of similar size and charter type.
+                                Returns national peer group percentile ranks for more than 20 financial metrics, letting you see where the bank stands relative to institutions of similar size and charter type. Each <code>percentile</code> is a value position (100 is the highest value); <code>higher_is_better</code> beside it says which way the metric runs (<code>false</code>: lower is stronger, so 100 is the weakest position; <code>null</code>: no better direction).
                             </div>
                             <div class="method-example">
                                 <pre><code class="language-python">r = brr.ranks(rssd_id=37)</code></pre>
@@ -1523,7 +1523,7 @@ brr = bankregreports.BankReg()   # reads BANKREG_API_TOKEN automatically</code><
                         <div class="method-entry">
                             <div class="method-signature">brr.peer_ranking(rssd_id, metric)</div>
                             <div class="method-desc">
-                                Returns the bank's percentile rank on one <code>metric</code> (for example <code>"cet1_ratio"</code>, <code>"roa"</code> or <code>"npl_ratio"</code>) within its peer group.
+                                Returns the bank's percentile rank on one <code>metric</code> (for example <code>"cet1_ratio"</code>, <code>"roa"</code> or <code>"npl_ratio"</code>) within its peer group, with the metric's <code>higher_is_better</code> beside the percentile.
                             </div>
                             <div class="method-example">
                                 <pre><code class="language-python">pr = brr.peer_ranking(rssd_id=37, metric="roa")</code></pre>

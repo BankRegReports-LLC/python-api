@@ -10,6 +10,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Rank docs describe `higher_is_better`, the metric direction the API now returns beside each percentile (`ranks()`, `peer_ranking()` and the ranks inside `bank_profile()`). `percentile` is a value position (100 = highest value); `higher_is_better` is `True`, `False` where lower is stronger, or `None` for no better direction. The SDK passes the field through as returned, so it appears as a column in the DataFrame; responses from an older API simply lack it.
 - `APIConnectionError` and `APITimeoutError` so a transport failure is distinguishable from a server-side 5xx. Both subclass `ServerError`, so existing `except ServerError` and `except BankRegError` handlers keep catching them unchanged, and GET retry behavior is identical. Catch `APITimeoutError` directly when a slow network deserves different handling from a broken backend.
 - `DEFAULT_BASE_URL`, `DEFAULT_TIMEOUT`, `DEFAULT_MAX_RETRIES`, `DEFAULT_PAGE_SIZE`, `ENV_TOKEN`, and `ENV_BASE_URL` are now exported in `__all__`. They were already public and documented, just not advertised.
 - Pinned `ruff` rule set in `pyproject.toml`, a `pre-commit` config, and Dependabot for pip and GitHub Actions.
